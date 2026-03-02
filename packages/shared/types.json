@@ -1,0 +1,41 @@
+{
+  "projectTypes": [
+    {
+      "id": "script",
+      "label": "Shell Script",
+      "description": "Raw interpreted bash/shell script. No build step needed.",
+      "template": "script.spec.j2",
+      "defaultRequires": ["bash"],
+      "defaultBuildRequires": [],
+      "installPaths": ["/usr/bin"],
+      "buildArch": "noarch"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "description": "Python script (byte-compiled). Uses python3 -m py_compile.",
+      "template": "python.spec.j2",
+      "defaultRequires": ["python3", "bash"],
+      "defaultBuildRequires": ["python3"],
+      "installPaths": ["/usr/bin", "/usr/lib"],
+      "buildArch": "noarch"
+    },
+    {
+      "id": "compiled",
+      "label": "Compiled (C/C++)",
+      "description": "Natively compiled code. Uses Makefile or configure.",
+      "template": "compiled.spec.j2",
+      "defaultRequires": [],
+      "defaultBuildRequires": ["gcc", "make"],
+      "installPaths": ["/usr/bin"],
+      "buildArch": "noarch"
+    }
+  ],
+  "licenses": [
+    "GPLv3+",
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "LGPLv2+"
+  ]
+}

@@ -1,0 +1,33 @@
+Name:           {{ name }}
+Version:        {{ version }}
+Release:        1%{?dist}
+Summary:        {{ summary }}
+
+License:        {{ license }}
+URL:            {{ url }}
+Source0:        {{ source0 }}
+
+Requires:       bash
+{% if requires %}Requires:       {{ requires }}
+{% endif %}
+BuildArch:      noarch
+
+%description
+{{ description }}
+
+%prep
+%setup -q
+
+%build
+
+%install
+mkdir -p %{buildroot}/%{_bindir}
+install -m 0755 {{ name }} %{buildroot}%{_bindir}/{{ name }}
+
+%files
+%license LICENSE
+%{_bindir}/{{ name }}
+
+%changelog
+* {{ changelog_date }} {{ changelog_author }} - {{ version }}-1
+- Initial package

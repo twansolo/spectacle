@@ -1,0 +1,48 @@
+Name:           {{ name }}
+Version:        {{ version }}
+Release:        1%{?dist}
+Summary:        {{ summary }}
+
+License:        {{ license }}
+URL:            {{ url }}
+Source0:        {{ source0 }}
+
+BuildRequires:  python3
+Requires:       python3
+Requires:       bash
+{% if build_requires %}BuildRequires:  {{ build_requires }}
+{% endif %}
+{% if requires %}Requires:       {{ requires }}
+{% endif %}
+BuildArch:      noarch
+
+%description
+{{ description }}
+
+%prep
+%setup -q
+
+%build
+python3 -m compileall -b %{name}.py
+
+%install
+mkdir -p %{buildroot}%{_bindir}
+mkdir -p %{buildroot}%{_libdir}/%{name}
+
+cat > %{buildroot}%{_bindir}/%{name} <<-EOF
+#!/bin/bash
+/usr/bin/python3 %{_libdir}/%{name}/%{name}.pyc
+EOF
+
+chmod 0755 %{buildroot}%{_bindir}/%{name}
+install -m 0644 %{name}.py* %{buildroot}%{_libdir}/%{name}/
+
+%files
+%license LICENSE
+%dir %{_libdir}/%{name}/
+%{_bindir}/%{name}
+%{_libdir}/%{name}/%{name}.py*
+
+%changelog
+* {{ changelog_date }} {{ changelog_author }} - {{ version }}-1
+- Initial package

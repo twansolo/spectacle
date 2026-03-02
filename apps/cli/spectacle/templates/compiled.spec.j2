@@ -1,0 +1,40 @@
+Name:           {{ name }}
+Version:        {{ version }}
+Release:        1%{?dist}
+Summary:        {{ summary }}
+
+License:        {{ license }}
+URL:            {{ url }}
+Source0:        {{ source0 }}
+{% if patch0 %}Patch0:         {{ patch0 }}
+{% endif %}
+
+BuildRequires:  gcc
+BuildRequires:  make
+{% if build_requires %}BuildRequires:  {{ build_requires }}
+{% endif %}
+{% if requires %}Requires:       {{ requires }}
+{% endif %}
+
+%description
+{{ description }}
+
+%prep
+%setup -q
+{% if patch0 %}
+%patch0
+{% endif %}
+
+%build
+make %{?_smp_mflags}
+
+%install
+%make_install
+
+%files
+%license LICENSE
+%{_bindir}/%{name}
+
+%changelog
+* {{ changelog_date }} {{ changelog_author }} - {{ version }}-1
+- Initial package
